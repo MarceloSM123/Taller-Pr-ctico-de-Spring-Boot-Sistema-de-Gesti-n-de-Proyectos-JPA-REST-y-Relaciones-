@@ -37,9 +37,7 @@ public class Proyecto {
 		super();
 	}
 
-	public Proyecto(int id, String nombre, String descripcion, LocalDate fechaInicio, List<Tarea> tareas) {
-		super();
-		this.id = id;
+	public Proyecto(String nombre, String descripcion, LocalDate fechaInicio, List<Tarea> tareas) {
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 		this.fechaInicio = fechaInicio;

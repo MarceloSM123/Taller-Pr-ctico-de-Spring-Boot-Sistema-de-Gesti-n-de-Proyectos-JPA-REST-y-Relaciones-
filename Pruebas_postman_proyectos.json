@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Sistema de Gestión de Proyectos API",
+    "description": "Pruebas para el Paso 9 del taller",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Crear Empleados",
+      "item": [
+        {
+          "name": "Crear Empleado 1 - Diana Rojas",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n    \"nombre\": \"Diana Rojas\",\n    \"cargo\": \"Desarrollador Senior\"\n}"},
+            "url": {"raw": "http://localhost:8080/api/empleados/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "empleados", ""]}
+          }
+        },
+        {
+          "name": "Crear Empleado 2 - Carlos Méndez",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n    \"nombre\": \"Carlos Méndez\",\n    \"cargo\": \"Desarrollador Junior\"\n}"},
+            "url": {"raw": "http://localhost:8080/api/empleados/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "empleados", ""]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Crear Proyectos",
+      "item": [
+        {
+          "name": "Crear Proyecto 1 - E-Commerce",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n    \"nombre\": \"E-Commerce Plataforma\",\n    \"descripcion\": \"Desarrollo del nuevo portal de ventas online\",\n    \"fechaInicio\": \"2026-05-20\"\n}"},
+            "url": {"raw": "http://localhost:8080/api/proyectos/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "proyectos", ""]}
+          }
+        },
+        {
+          "name": "Crear Proyecto 2 - App Móvil",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n    \"nombre\": \"App Móvil\",\n    \"descripcion\": \"Desarrollo de aplicación móvil para clientes\",\n    \"fechaInicio\": \"2026-06-01\"\n}"},
+            "url": {"raw": "http://localhost:8080/api/proyectos/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "proyectos", ""]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Crear Tareas",
+      "item": [
+        {
+          "name": "Crear Tarea 1 - Modelo de Datos",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n    \"descripcion\": \"Diseñar e implementar el modelo de datos para la base de datos\",\n    \"fechaLimite\": \"2026-06-15\",\n    \"costoEstimado\": 450.50,\n    \"proyecto\": {\"id\": 1},\n    \"empleados\": [{\"id\": 1}, {\"id\": 2}]\n}"},
+            "url": {"raw": "http://localhost:8080/api/tareas/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tareas", ""]}
+          }
+        },
+        {
+          "name": "Crear Tarea 2 - API REST",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n    \"descripcion\": \"Desarrollar API REST para el backend\",\n    \"fechaLimite\": \"2026-07-10\",\n    \"costoEstimado\": 800.00,\n    \"proyecto\": {\"id\": 1},\n    \"empleados\": [{\"id\": 1}]\n}"},
+            "url": {"raw": "http://localhost:8080/api/tareas/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tareas", ""]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Consultas GET",
+      "item": [
+        {
+          "name": "Listar todas las Tareas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8080/api/tareas/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "tareas", ""]}
+          }
+        },
+        {
+          "name": "Listar todos los Proyectos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8080/api/proyectos/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "proyectos", ""]}
+          }
+        },
+        {
+          "name": "Listar todos los Empleados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {"raw": "http://localhost:8080/api/empleados/", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "empleados", ""]}
+          }
+        }
+      ]
+    }
+  ]
+}
