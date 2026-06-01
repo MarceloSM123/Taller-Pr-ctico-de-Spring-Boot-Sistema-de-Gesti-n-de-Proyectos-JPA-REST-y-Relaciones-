@@ -27,11 +27,10 @@ public class TareaService {
 	}
 
 	public Tarea guardar(Tarea tarea) {
-		// Validar que el proyecto existe
 		Proyecto proyecto = proyectoRepository.findById(tarea.getProyecto().getId())
 				.orElseThrow(() -> new RuntimeException("Proyecto no existe"));
 
-		// Validar que todos los empleados existen
+
 		List<Empleado> empleadosDB = new ArrayList<>();
 		if (tarea.getEmpleados() != null) {
 			for (Empleado empleado : tarea.getEmpleados()) {
@@ -62,14 +61,13 @@ public class TareaService {
 			return null;
 		}
 
-		// Validar proyecto si viene actualizado
+
 		if (tarea.getProyecto() != null && tarea.getProyecto().getId() != 0) {
 			Proyecto proyecto = proyectoRepository.findById(tarea.getProyecto().getId())
 					.orElseThrow(() -> new RuntimeException("Proyecto no existe"));
 			tareaBuscada.setProyecto(proyecto);
 		}
 
-		// Validar empleados si vienen actualizados
 		if (tarea.getEmpleados() != null && !tarea.getEmpleados().isEmpty()) {
 			List<Empleado> empleadosDB = new ArrayList<>();
 			for (Empleado empleado : tarea.getEmpleados()) {
