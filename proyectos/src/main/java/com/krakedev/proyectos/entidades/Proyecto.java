@@ -77,6 +77,10 @@ public class Proyecto {
 	public void setTareas(List<Tarea> tareas) {
 		this.tareas = tareas;
 	}
+
+	public int getId() {
+		return id;
+	}
 	
 	
 }
